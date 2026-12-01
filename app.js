@@ -38,8 +38,8 @@ const todayDateKey = buildDateKey(today.getFullYear(), today.getMonth(), today.g
 let chosenMood = "";
 let chosenEmotionTags = [];
 let viewedYear = 2026;
-let viewedMonthIndex = 10; // November (0 = January, 10 = November)
-let selectedCalendarDateKey = todayDateKey.startsWith("2026-11") ? todayDateKey : "2026-11-01";
+let viewedMonthIndex = 11; // December (0 = January, 11 = December)
+let selectedCalendarDateKey = todayDateKey.startsWith("2026-12") ? todayDateKey : "2026-12-01";
 
 function buildDateKey(year, monthIndex, day) {
   const month = String(monthIndex + 1).padStart(2, "0");
