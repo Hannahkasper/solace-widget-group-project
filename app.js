@@ -1,5 +1,5 @@
 const STORAGE_KEY = "solace_mood_checkins_v1";
-const MIN_MONTH = "2026-11";
+const MIN_MONTH = "2026-12";
 const MAX_MONTH = "2027-12";
 
 const MONTH_NAMES = [
