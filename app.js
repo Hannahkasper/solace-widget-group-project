@@ -7,12 +7,12 @@ const MONTH_NAMES = [
   "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
 ];
 
-const MOOD_DOT_CLASSES = {
-  Great: "bg-[#7cc9a4]",
-  Good: "bg-[#8ec5e8]",
-  Neutral: "bg-[#e5d283]",
-  Bad: "bg-[#e8a598]",
-  Terrible: "bg-[#e58585]"
+const MOOD_SHORT_LABELS = {
+  Great: "Gt",
+  Good: "Gd",
+  Neutral: "Nt",
+  Bad: "Bd",
+  Terrible: "Tr"
 };
 
 // Load saved check-ins from the browser's localStorage API (no cookies)
@@ -30,17 +30,6 @@ function saveCheckinEntries(entries) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
 }
 
-const checkinEntries = loadCheckinEntries();
-
-const today = new Date();
-const todayDateKey = buildDateKey(today.getFullYear(), today.getMonth(), today.getDate());
-
-let chosenMood = "";
-let chosenEmotionTags = [];
-let viewedYear = 2026;
-let viewedMonthIndex = 11; // December (0 = January, 11 = December)
-let selectedCalendarDateKey = todayDateKey.startsWith("2026-12") ? todayDateKey : "2026-12-01";
-
 function buildDateKey(year, monthIndex, day) {
   const month = String(monthIndex + 1).padStart(2, "0");
   const dayOfMonth = String(day).padStart(2, "0");
@@ -50,6 +39,34 @@ function buildDateKey(year, monthIndex, day) {
 function formatMonthCode(year, monthIndex) {
   return `${year}-${String(monthIndex + 1).padStart(2, "0")}`;
 }
+
+function clampMonthToBounds(year, monthIndex) {
+  const monthCode = formatMonthCode(year, monthIndex);
+  if (monthCode < MIN_MONTH) {
+    const [minYear, minMonth] = MIN_MONTH.split("-").map(Number);
+    return { year: minYear, monthIndex: minMonth - 1 };
+  }
+  if (monthCode > MAX_MONTH) {
+    const [maxYear, maxMonth] = MAX_MONTH.split("-").map(Number);
+    return { year: maxYear, monthIndex: maxMonth - 1 };
+  }
+  return { year, monthIndex };
+}
+
+const checkinEntries = loadCheckinEntries();
+
+const today = new Date();
+const todayDateKey = buildDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+const initialMonth = clampMonthToBounds(today.getFullYear(), today.getMonth());
+const initialMonthCode = formatMonthCode(initialMonth.year, initialMonth.monthIndex);
+
+let chosenMood = "";
+let chosenEmotionTags = [];
+let viewedYear = initialMonth.year;
+let viewedMonthIndex = initialMonth.monthIndex;
+let selectedCalendarDateKey = todayDateKey.startsWith(initialMonthCode)
+  ? todayDateKey
+  : `${initialMonthCode}-01`;
 
 function switchActiveView(viewName) {
   const views = document.querySelectorAll(".widget-view");
@@ -224,21 +241,23 @@ function renderMoodCalendar() {
     dayButton.type = "button";
     dayButton.textContent = day;
     dayButton.ariaLabel = dayEntry ? `Day ${day}, Mood: ${dayEntry.mood}` : `Day ${day}`;
-    dayButton.className =
-      "aspect-square rounded-[0.3rem] border-[1.5px] border-[#2b283b] bg-[#1f1d2c] hover:bg-[#29263a] text-stone-300 text-[0.68rem] font-medium flex flex-col items-center justify-center gap-[0.15rem] cursor-pointer transition";
+    dayButton.className = "calendar-day-btn";
 
     if (dateKey === todayDateKey) {
-      dayButton.classList.add("ring-1", "ring-violet-400", "border-violet-400", "text-violet-200");
+      dayButton.dataset.today = "true";
     }
 
     if (dateKey === selectedCalendarDateKey) {
-      dayButton.classList.add("border-violet-300", "bg-[#302b47]", "text-white", "font-bold");
+      dayButton.dataset.selected = "true";
     }
 
-    if (dayEntry && MOOD_DOT_CLASSES[dayEntry.mood]) {
-      const moodDot = document.createElement("span");
-      moodDot.className = `w-[0.38rem] h-[0.38rem] rounded-full ${MOOD_DOT_CLASSES[dayEntry.mood]}`;
-      dayButton.appendChild(moodDot);
+    if (dayEntry) {
+      dayButton.dataset.mood = dayEntry.mood;
+
+      const indicator = document.createElement("span");
+      indicator.className = "calendar-mood-indicator";
+      indicator.textContent = MOOD_SHORT_LABELS[dayEntry.mood] || "";
+      dayButton.appendChild(indicator);
     }
 
     dayButton.addEventListener("click", () => {
@@ -270,5 +289,3 @@ function renderMoodCalendar() {
     document.getElementById("selected-day-note").textContent = "";
   }
 }
-
-
