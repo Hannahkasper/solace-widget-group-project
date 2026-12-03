@@ -25,9 +25,13 @@ function loadCheckinEntries() {
   }
 }
 
-// Persist check-ins to localStorage across visits
+// Persist check-ins to localStorage across visits, safely handling storage errors
 function saveCheckinEntries(entries) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  } catch (err) {
+    console.error("Failed to save check-ins to localStorage:", err);
+  }
 }
 
 function buildDateKey(year, monthIndex, day) {
@@ -53,6 +57,28 @@ function clampMonthToBounds(year, monthIndex) {
   return { year, monthIndex };
 }
 
+function clearMoodValidationMessage() {
+  const messageEl = document.getElementById("mood-validation-message");
+  if (messageEl) {
+    messageEl.textContent = "";
+  }
+}
+
+function resetCheckinForm() {
+  chosenMood = "";
+  chosenEmotionTags = [];
+  document.getElementById("reflection-note-input").value = "";
+  clearMoodValidationMessage();
+
+  document.querySelectorAll(".mood-option").forEach((option) => {
+    option.classList.remove("border-violet-300", "bg-[#2e2945]", "text-white", "font-semibold");
+  });
+
+  document.querySelectorAll(".emotion-tag").forEach((tagButton) => {
+    tagButton.classList.remove("!bg-white/15", "text-white", "font-semibold");
+  });
+}
+
 const checkinEntries = loadCheckinEntries();
 
 const today = new Date();
@@ -76,8 +102,11 @@ function switchActiveView(viewName) {
   });
 
   const targetView = document.getElementById(`${viewName}-view`);
+  if (!targetView) return;
+
   targetView.classList.remove("hidden");
   targetView.classList.add("flex");
+  clearMoodValidationMessage();
 
   if (viewName === "mood-calendar") {
     renderMoodCalendar();
@@ -101,7 +130,7 @@ document.querySelectorAll(".mood-option").forEach((moodButton) => {
     });
 
     moodButton.classList.add("border-violet-300", "bg-[#2e2945]", "text-white", "font-semibold");
-    document.getElementById("mood-validation-message").textContent = "";
+    clearMoodValidationMessage();
   });
 });
 
@@ -131,6 +160,12 @@ document.querySelectorAll(".emotion-tag").forEach((tagButton) => {
 
 // Save check-in entry to localStorage and open confirmation summary
 document.getElementById("submit-checkin-btn").addEventListener("click", () => {
+  if (!chosenMood) {
+    switchActiveView("mood-picker");
+    document.getElementById("mood-validation-message").textContent = "Please choose a mood first.";
+    return;
+  }
+
   const reflectionNote = document.getElementById("reflection-note-input").value.trim();
 
   checkinEntries[todayDateKey] = {
@@ -152,18 +187,7 @@ document.getElementById("submit-checkin-btn").addEventListener("click", () => {
 
 // Reset form state and return to mood picker
 document.getElementById("start-new-checkin-btn").addEventListener("click", () => {
-  chosenMood = "";
-  chosenEmotionTags = [];
-  document.getElementById("reflection-note-input").value = "";
-
-  document.querySelectorAll(".mood-option").forEach((option) => {
-    option.classList.remove("border-violet-300", "bg-[#2e2945]", "text-white", "font-semibold");
-  });
-
-  document.querySelectorAll(".emotion-tag").forEach((tagButton) => {
-    tagButton.classList.remove("!bg-white/15", "text-white", "font-semibold");
-  });
-
+  resetCheckinForm();
   switchActiveView("mood-picker");
 });
 

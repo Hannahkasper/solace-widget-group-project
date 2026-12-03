@@ -1,1 +1,44 @@
 @import "tailwindcss";
+
+@layer components {
+  .calendar-day-btn {
+    @apply aspect-square rounded-[0.3rem] border-[1.5px] border-[#2b283b] bg-[#1f1d2c] hover:bg-[#29263a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 text-stone-300 text-[0.68rem] font-medium leading-none flex flex-col items-center justify-center gap-[0.1rem] cursor-pointer transition;
+  }
+
+  .calendar-day-btn[data-today="true"] {
+    @apply ring-1 ring-violet-400 border-violet-400 text-violet-200;
+  }
+
+  .calendar-day-btn[data-selected="true"] {
+    @apply border-violet-300 bg-[#302b47] text-white font-bold;
+  }
+
+  .calendar-mood-indicator {
+    @apply inline-flex items-center gap-[0.15rem] text-[0.46rem] font-semibold tracking-tight text-stone-300;
+  }
+
+  .calendar-mood-indicator::before {
+    content: "";
+    @apply w-[0.35rem] h-[0.35rem] rounded-full bg-current;
+  }
+
+  .calendar-day-btn[data-mood="Great"] .calendar-mood-indicator::before {
+    @apply text-[#7cc9a4];
+  }
+
+  .calendar-day-btn[data-mood="Good"] .calendar-mood-indicator::before {
+    @apply text-[#8ec5e8];
+  }
+
+  .calendar-day-btn[data-mood="Neutral"] .calendar-mood-indicator::before {
+    @apply text-[#e5d283];
+  }
+
+  .calendar-day-btn[data-mood="Bad"] .calendar-mood-indicator::before {
+    @apply text-[#e8a598];
+  }
+
+  .calendar-day-btn[data-mood="Terrible"] .calendar-mood-indicator::before {
+    @apply text-[#e58585];
+  }
+}
