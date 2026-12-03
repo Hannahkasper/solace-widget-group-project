@@ -28,3 +28,4 @@ Solace is a lightweight, dark-mode daily mood check-in widget built with semanti
 1. **Install dependencies:**
    ```bash
    npm install
+   ```

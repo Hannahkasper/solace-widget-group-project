@@ -16,8 +16,8 @@
   "type": "commonjs",
   "main": "app.js",
   "scripts": {
-    "build:css": "npx @tailwindcss/cli -i ./input.css -o ./output.css --minify",
-    "watch:css": "npx @tailwindcss/cli -i ./input.css -o ./output.css --watch",
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./output.css --watch",
     "start": "npx --yes serve -l 3000 ."
   },
   "devDependencies": {
