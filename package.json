@@ -1,27 +1,27 @@
 {
-  "name": "solace-mood-widget",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Solace mood tracking widget with Tailwind CSS v4, CSS Grid December 2026 calendar, and localStorage persistence.",
-  "homepage": "https://github.com/Hannahkasper/solace-widget-group-project#readme",
-  "bugs": {
-    "url": "https://github.com/Hannahkasper/solace-widget-group-project/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Hannahkasper/solace-widget-group-project.git"
-  },
-  "license": "ISC",
-  "author": "",
-  "type": "commonjs",
-  "main": "app.js",
-  "scripts": {
-    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
-    "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./output.css --watch",
-    "start": "npx --yes serve -l 3000 ."
-  },
-  "devDependencies": {
-    "@tailwindcss/cli": "^4.3.5",
-    "tailwindcss": "^4.0.0"
-  }
+"name": "solace-mood-widget",
+"version": "1.0.0",
+"private": true,
+"description": "Solace mood tracking widget with Tailwind CSS v4, CSS Grid multi-month calendar, and localStorage persistence.",
+"homepage": "https://github.com/Hannahkasper/solace-widget-group-project#readme",
+"bugs": {
+"url": "https://github.com/Hannahkasper/solace-widget-group-project/issues"
+},
+"repository": {
+"type": "git",
+"url": "git+https://github.com/Hannahkasper/solace-widget-group-project.git"
+},
+"license": "ISC",
+"author": "",
+"type": "commonjs",
+"main": "app.js",
+"scripts": {
+"build:css": "npx @tailwindcss/cli -i ./input.css -o ./output.css --minify",
+"watch:css": "npx @tailwindcss/cli -i ./input.css -o ./output.css --watch",
+"start": "npx --yes serve -l 3000 ."
+},
+"devDependencies": {
+"@tailwindcss/cli": "^4.3.5",
+"tailwindcss": "^4.0.0"
+}
 }
