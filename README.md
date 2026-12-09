@@ -46,3 +46,61 @@ To keep the widget fast, self-contained, and aligned with project goals, we fina
 1. **Install dependencies:**
    ```bash
    npm install
+   ```
+
+2. **Build the stylesheet (`output.css`):**
+   ```bash
+   npm run build:css
+   ```
+   Or watch `input.css` and template changes during active styling work:
+   ```bash
+   npm run watch:css
+   ```
+
+3. **Start the local development server:**
+   ```bash
+   npm start
+   ```
+   This serves the project on `http://localhost:3000` (using `npx --yes serve -l 3000 .`).
+
+4. **Open in your browser:**
+   Navigate to `http://localhost:3000` to use the widget.
+
+---
+
+## Project Structure
+
+```text
+.
+├── index.html        # Markup for the header, four widget views, and bottom navigation
+├── app.js            # State management, view navigation, validation, calendar logic, and storage
+├── input.css         # Tailwind CSS v4 entry point and custom calendar component classes
+├── output.css        # Compiled Tailwind stylesheet generated from input.css
+├── package.json      # npm scripts and devDependencies
+└── package-lock.json # Locked dependency tree
+```
+
+---
+
+## Data Storage & Calendar Bounds
+
+- **Storage Key:** Check-in entries are stored in `localStorage` under `solace_mood_checkins_v1` as an object keyed by `YYYY-MM-DD` dates:
+  ```json
+  {
+    "2026-12-08": {
+      "mood": "Good",
+      "tags": ["Focused", "Grateful"],
+      "note": "Finished the project documentation."
+    }
+  }
+  ```
+- **Date Range Clamping:** In `app.js`, `MIN_MONTH` is set to `"2026-12"` and `MAX_MONTH` is set to `"2027-12"`. Dates outside this window are clamped to the boundary month, and check-ins submitted outside `2026-12` through `2027-12` are stored under the clamped month's first day (`-01`).
+
+---
+
+## Future Development & Maintenance Notes
+
+- **CSS Changes:** Always edit `input.css` rather than `output.css`, then run `npm run build:css` before committing so utility and component classes stay in sync with `index.html` and `app.js`.
+- **Expanding the Calendar Range:** To support dates beyond December 2027 or prior to December 2026, update `MIN_MONTH` and `MAX_MONTH` (and `clampMonthToBounds`) in `app.js`.
+- **Same-Day Check-Ins:** Currently, saving a check-in writes to a single entry per `YYYY-MM-DD` key, overwriting an existing entry on that date. If multiple check-ins per day are desired in the future, consider storing an array of entries per date key while migrating existing records safely.
+- **Cleanup Note:** If `input (1).css` is a leftover duplicate file in the workspace, remove it so `input.css` remains the single CSS source file.
