@@ -46,5 +46,3 @@ To keep the widget fast, self-contained, and aligned with project goals, we fina
 1. **Install dependencies:**
    ```bash
    npm install
-
-   ```

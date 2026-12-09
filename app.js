@@ -15,7 +15,6 @@ const MOOD_SHORT_LABELS = {
   Terrible: "Tr"
 };
 
-// Load saved check-ins from the browser's localStorage API (no cookies)
 function loadCheckinEntries() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -25,7 +24,6 @@ function loadCheckinEntries() {
   }
 }
 
-// Persist check-ins to localStorage across visits, safely handling storage errors
 function saveCheckinEntries(entries) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
@@ -72,10 +70,12 @@ function resetCheckinForm() {
 
   document.querySelectorAll(".mood-option").forEach((option) => {
     option.classList.remove("border-violet-300", "bg-[#2e2945]", "text-white", "font-semibold");
+    option.setAttribute("aria-pressed", "false");
   });
 
   document.querySelectorAll(".emotion-tag").forEach((tagButton) => {
     tagButton.classList.remove("!bg-white/15", "text-white", "font-semibold");
+    tagButton.setAttribute("aria-pressed", "false");
   });
 }
 
@@ -94,6 +94,21 @@ let selectedCalendarDateKey = todayDateKey.startsWith(initialMonthCode)
   ? todayDateKey
   : `${initialMonthCode}-01`;
 
+function updateNavActiveStates(viewName) {
+  const navGroup = viewName === "mood-calendar" ? "mood-calendar" : "mood-picker";
+
+  document.querySelectorAll("[data-nav-target]").forEach((navButton) => {
+    const isActive = navButton.dataset.navTarget === navGroup;
+    navButton.classList.toggle("text-violet-300", isActive);
+    navButton.classList.toggle("text-stone-400", !isActive);
+    if (isActive) {
+      navButton.setAttribute("aria-current", "page");
+    } else {
+      navButton.removeAttribute("aria-current");
+    }
+  });
+}
+
 function switchActiveView(viewName) {
   const views = document.querySelectorAll(".widget-view");
   views.forEach((view) => {
@@ -107,34 +122,35 @@ function switchActiveView(viewName) {
   targetView.classList.remove("hidden");
   targetView.classList.add("flex");
   clearMoodValidationMessage();
+  updateNavActiveStates(viewName);
 
   if (viewName === "mood-calendar") {
     renderMoodCalendar();
   }
 }
 
-// Header and bottom nav view switching
 document.querySelectorAll("[data-view]").forEach((navButton) => {
   navButton.addEventListener("click", () => {
     switchActiveView(navButton.dataset.view);
   });
 });
 
-// Select primary mood on mood-picker view
 document.querySelectorAll(".mood-option").forEach((moodButton) => {
+  moodButton.setAttribute("aria-pressed", "false");
   moodButton.addEventListener("click", () => {
     chosenMood = moodButton.dataset.mood;
 
     document.querySelectorAll(".mood-option").forEach((option) => {
       option.classList.remove("border-violet-300", "bg-[#2e2945]", "text-white", "font-semibold");
+      option.setAttribute("aria-pressed", "false");
     });
 
     moodButton.classList.add("border-violet-300", "bg-[#2e2945]", "text-white", "font-semibold");
+    moodButton.setAttribute("aria-pressed", "true");
     clearMoodValidationMessage();
   });
 });
 
-// Proceed from mood selection to emotion tags & note view
 document.getElementById("go-to-tags-btn").addEventListener("click", () => {
   if (!chosenMood) {
     document.getElementById("mood-validation-message").textContent = "Please choose a mood first.";
@@ -143,22 +159,27 @@ document.getElementById("go-to-tags-btn").addEventListener("click", () => {
   switchActiveView("emotion-tags");
 });
 
-// Toggle emotion tags on emotion-tags view
+document.getElementById("back-to-mood-btn").addEventListener("click", () => {
+  switchActiveView("mood-picker");
+});
+
 document.querySelectorAll(".emotion-tag").forEach((tagButton) => {
+  tagButton.setAttribute("aria-pressed", "false");
   tagButton.addEventListener("click", () => {
     const tag = tagButton.dataset.tag;
 
     if (chosenEmotionTags.includes(tag)) {
       chosenEmotionTags = chosenEmotionTags.filter((selected) => selected !== tag);
       tagButton.classList.remove("!bg-white/15", "text-white", "font-semibold");
+      tagButton.setAttribute("aria-pressed", "false");
     } else {
       chosenEmotionTags.push(tag);
       tagButton.classList.add("!bg-white/15", "text-white", "font-semibold");
+      tagButton.setAttribute("aria-pressed", "true");
     }
   });
 });
 
-// Save check-in entry to localStorage and open confirmation summary
 document.getElementById("submit-checkin-btn").addEventListener("click", () => {
   if (!chosenMood) {
     switchActiveView("mood-picker");
@@ -167,15 +188,23 @@ document.getElementById("submit-checkin-btn").addEventListener("click", () => {
   }
 
   const reflectionNote = document.getElementById("reflection-note-input").value.trim();
+  const clampedToday = clampMonthToBounds(today.getFullYear(), today.getMonth());
+  const targetDateKey =
+    formatMonthCode(today.getFullYear(), today.getMonth()) ===
+    formatMonthCode(clampedToday.year, clampedToday.monthIndex)
+      ? todayDateKey
+      : `${formatMonthCode(clampedToday.year, clampedToday.monthIndex)}-01`;
 
-  checkinEntries[todayDateKey] = {
+  checkinEntries[targetDateKey] = {
     mood: chosenMood,
     tags: chosenEmotionTags.slice(),
     note: reflectionNote
   };
   saveCheckinEntries(checkinEntries);
 
-  selectedCalendarDateKey = todayDateKey;
+  viewedYear = clampedToday.year;
+  viewedMonthIndex = clampedToday.monthIndex;
+  selectedCalendarDateKey = targetDateKey;
 
   document.getElementById("saved-mood-text").textContent = `Mood: ${chosenMood}`;
   document.getElementById("saved-tags-text").textContent =
@@ -185,13 +214,11 @@ document.getElementById("submit-checkin-btn").addEventListener("click", () => {
   switchActiveView("checkin-saved");
 });
 
-// Reset form state and return to mood picker
 document.getElementById("start-new-checkin-btn").addEventListener("click", () => {
   resetCheckinForm();
   switchActiveView("mood-picker");
 });
 
-// Month pagination controls
 document.getElementById("prev-month-btn").addEventListener("click", () => {
   if (formatMonthCode(viewedYear, viewedMonthIndex) === MIN_MONTH) return;
 
@@ -200,6 +227,9 @@ document.getElementById("prev-month-btn").addEventListener("click", () => {
     viewedMonthIndex = 11;
     viewedYear--;
   }
+  const clamped = clampMonthToBounds(viewedYear, viewedMonthIndex);
+  viewedYear = clamped.year;
+  viewedMonthIndex = clamped.monthIndex;
   selectedCalendarDateKey = buildDateKey(viewedYear, viewedMonthIndex, 1);
   renderMoodCalendar();
 });
@@ -212,11 +242,13 @@ document.getElementById("next-month-btn").addEventListener("click", () => {
     viewedMonthIndex = 0;
     viewedYear++;
   }
+  const clamped = clampMonthToBounds(viewedYear, viewedMonthIndex);
+  viewedYear = clamped.year;
+  viewedMonthIndex = clamped.monthIndex;
   selectedCalendarDateKey = buildDateKey(viewedYear, viewedMonthIndex, 1);
   renderMoodCalendar();
 });
 
-// Delete selected day's check-in from localStorage
 document.getElementById("delete-day-checkin-btn").addEventListener("click", () => {
   delete checkinEntries[selectedCalendarDateKey];
   saveCheckinEntries(checkinEntries);
@@ -224,6 +256,10 @@ document.getElementById("delete-day-checkin-btn").addEventListener("click", () =
 });
 
 function renderMoodCalendar() {
+  const clamped = clampMonthToBounds(viewedYear, viewedMonthIndex);
+  viewedYear = clamped.year;
+  viewedMonthIndex = clamped.monthIndex;
+
   const monthCode = formatMonthCode(viewedYear, viewedMonthIndex);
   const monthName = MONTH_NAMES[viewedMonthIndex];
 
@@ -292,7 +328,6 @@ function renderMoodCalendar() {
     daysGrid.appendChild(dayButton);
   }
 
-  // Update selected day summary card
   const [yearPart, monthPart, dayPart] = selectedCalendarDateKey.split("-");
   document.getElementById("selected-day-date").textContent =
     `${Number(monthPart)}/${Number(dayPart)}/${yearPart}`;
@@ -313,3 +348,5 @@ function renderMoodCalendar() {
     document.getElementById("selected-day-note").textContent = "";
   }
 }
+
+updateNavActiveStates("mood-picker");

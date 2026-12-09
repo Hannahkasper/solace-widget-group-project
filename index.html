@@ -12,9 +12,11 @@
     <header class="flex items-center justify-between px-[1.15rem] py-4 border-b border-[#232130]">
       <button
         type="button"
-        class="p-1 text-stone-400 hover:text-stone-100 transition-colors cursor-pointer bg-transparent border-0 inline-flex items-center justify-center"
+        class="p-1 text-violet-300 hover:text-stone-100 transition-colors cursor-pointer bg-transparent border-0 inline-flex items-center justify-center"
         aria-label="Home menu"
+        aria-current="page"
         data-view="mood-picker"
+        data-nav-target="mood-picker"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -28,6 +30,7 @@
         class="p-1 text-stone-400 hover:text-stone-100 transition-colors cursor-pointer bg-transparent border-0 inline-flex items-center justify-center"
         aria-label="Open calendar"
         data-view="mood-calendar"
+        data-nav-target="mood-calendar"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -51,7 +54,7 @@
           <button type="button" class="mood-option w-[5.3rem] h-[4.5rem] rounded-[0.6rem] border border-[#322f45] bg-[#1f1d2c] text-stone-300 text-[0.85rem] flex items-center justify-center cursor-pointer hover:bg-[#282538] hover:border-[#524d6e] transition" data-mood="Terrible">Terrible</button>
         </div>
 
-        <p class="text-xs text-rose-300 min-h-[1rem]" id="mood-validation-message"></p>
+        <p class="text-xs text-rose-300 min-h-[1rem]" id="mood-validation-message" role="alert"></p>
 
         <button
           type="button"
@@ -116,7 +119,14 @@
           ></textarea>
         </div>
 
-        <div class="flex justify-center mt-auto pb-2">
+        <div class="flex items-center justify-center gap-2.5 mt-auto pb-2">
+          <button
+            type="button"
+            class="bg-[#1c1a27] hover:bg-[#252233] border border-[#322f45] rounded-[0.55rem] text-stone-300 text-xs font-medium px-[1.2rem] py-[0.55rem] cursor-pointer transition"
+            id="back-to-mood-btn"
+          >
+            Back
+          </button>
           <button
             type="button"
             class="bg-[#2b273d] hover:bg-[#37324f] border border-[#443e61] hover:border-[#6d6496] rounded-[0.55rem] text-stone-100 text-xs font-medium px-[1.6rem] py-[0.55rem] cursor-pointer transition"
@@ -179,7 +189,7 @@
             type="button"
             id="prev-month-btn"
             aria-label="Previous month"
-            class="rounded-full border border-[#3f3b54] bg-[#1f1d2c] hover:bg-[#29263a] px-2.5 py-1 text-xs font-semibold text-stone-200 cursor-pointer transition"
+            class="rounded-full border border-[#3f3b54] bg-[#1f1d2c] hover:bg-[#29263a] disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1 text-xs font-semibold text-stone-200 cursor-pointer transition"
           >
             &lsaquo;
           </button>
@@ -195,7 +205,7 @@
             type="button"
             id="next-month-btn"
             aria-label="Next month"
-            class="rounded-full border border-[#3f3b54] bg-[#1f1d2c] hover:bg-[#29263a] px-2.5 py-1 text-xs font-semibold text-stone-200 cursor-pointer transition"
+            class="rounded-full border border-[#3f3b54] bg-[#1f1d2c] hover:bg-[#29263a] disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1 text-xs font-semibold text-stone-200 cursor-pointer transition"
           >
             &rsaquo;
           </button>
@@ -235,9 +245,11 @@
     <nav class="grid grid-cols-2 bg-[#14121c] border-t border-[#232130]" aria-label="Primary navigation">
       <button
         type="button"
-        class="py-[0.8rem] flex items-center justify-center text-stone-400 hover:text-stone-100 hover:bg-[#1b1926] border-0 border-r border-[#2b283b] bg-transparent cursor-pointer transition"
+        class="py-[0.8rem] flex items-center justify-center text-violet-300 hover:text-stone-100 hover:bg-[#1b1926] border-0 border-r border-[#2b283b] bg-transparent cursor-pointer transition"
         aria-label="Home"
+        aria-current="page"
         data-view="mood-picker"
+        data-nav-target="mood-picker"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
@@ -248,6 +260,7 @@
         class="py-[0.8rem] flex items-center justify-center text-stone-400 hover:text-stone-100 hover:bg-[#1b1926] border-0 bg-transparent cursor-pointer transition"
         aria-label="Calendar"
         data-view="mood-calendar"
+        data-nav-target="mood-calendar"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -259,4 +272,4 @@
 
   <script src="app.js"></script>
 </body>
-</html> 
+</html>
