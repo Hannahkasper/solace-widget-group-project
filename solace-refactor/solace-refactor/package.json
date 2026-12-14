@@ -1,0 +1,26 @@
+{
+  "name": "solace-refactor",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "panda codegen",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@pandacss/dev": "^2.7.0",
+    "@pandacss/preset-base": "^2.7.0",
+    "@pandacss/preset-panda": "^2.7.0",
+    "@pandacss/vite": "^2.7.0",
+    "@vitejs/devtools": "^0.8.3",
+    "@vitejs/devtools-rolldown": "^0.8.3",
+    "@vitejs/devtools-vite": "^0.8.3",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
