@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Solace – Mood Widget</title>
-  <link rel="stylesheet" href="./output.css" />
+  <!-- <link rel="stylesheet" href="./output.css" /> -->
+   <link rel="stylesheet" href="./styled-system/styles.css" />
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 text-stone-200 font-sans bg-[radial-gradient(circle_at_20%_20%,#1e1b2e_0%,#0d0c14_60%,#07070b_100%)]">
-  <main class="w-full max-w-[390px] min-h-[680px] rounded-2xl border border-[#2b293b] bg-gradient-to-b from-[#171622] to-[#12111a] shadow-[0_24px_60px_rgba(0,0,0,0.65),0_0_40px_rgba(109,93,158,0.08)] flex flex-col justify-between overflow-hidden">
+<body>
+  <main id="main-container">
     <!-- Top Header -->
-    <header class="flex items-center justify-between px-[1.15rem] py-4 border-b border-[#232130]">
+    <header>
       <button
         type="button"
         class="p-1 text-violet-300 hover:text-stone-100 transition-colors cursor-pointer bg-transparent border-0 inline-flex items-center justify-center"
@@ -23,7 +24,7 @@
         </svg>
       </button>
 
-      <span class="font-extrabold tracking-[0.14em] text-base text-stone-100">SOLACE</span>
+      <span>SOLACE</span>
 
       <button
         type="button"
@@ -42,7 +43,7 @@
     <div class="flex-1 px-5 pt-3 pb-4 flex flex-col">
       <!-- SCREEN 1: MOOD PICKER -->
       <section id="mood-picker-view" class="widget-view flex-1 flex-col items-center justify-center text-center gap-[1.35rem] flex">
-        <h1 class="text-[1.2rem] leading-[1.4] font-medium max-w-[15rem] text-stone-100">
+        <h1>
           How are you feeling today?
         </h1>
 
@@ -66,7 +67,7 @@
       </section>
 
       <!-- SCREEN 2: EMOTION TAGS & NOTE -->
-      <section id="emotion-tags-view" class="widget-view flex-1 flex-col hidden">
+      <section id="emotion-tags-view" class="widget-view" hidden>
         <h2 class="text-[1.05rem] font-medium text-center max-w-[15rem] mx-auto mt-2 mb-3 text-stone-100">
           Choose what&rsquo;s making you feel this way?
         </h2>
@@ -138,7 +139,7 @@
       </section>
 
       <!-- SCREEN 3: CHECK-IN SAVED CONFIRMATION -->
-      <section id="checkin-saved-view" class="widget-view flex-1 flex-col items-center justify-center text-center gap-[1.35rem] hidden">
+      <section id="checkin-saved-view" class="widget-view" hidden>
         <div>
           <h2 class="text-xl font-bold text-stone-100">Check-In Saved</h2>
           <p class="text-[0.78rem] text-stone-400 mt-1">Your mood has been recorded for today!</p>
@@ -169,22 +170,22 @@
       </section>
 
       <!-- SCREEN 4: MULTI-MONTH CALENDAR -->
-      <section id="mood-calendar-view" class="widget-view flex-1 flex-col gap-3 hidden">
-        <div class="rounded-xl border border-[#2e2b3f] bg-[#1a1824] px-3 py-[0.65rem]">
-          <p class="text-xs font-semibold text-stone-300 mb-[0.45rem]">Your Check-Ins</p>
-          <div class="grid grid-cols-2 gap-[0.6rem]">
-            <div class="rounded-[0.65rem] border border-[#2b283b] bg-[#14121c] py-[0.45rem] px-2 flex flex-col items-center">
-              <span class="text-[1.15rem] font-semibold text-stone-100" id="total-checkin-count">0</span>
-              <span class="text-[0.68rem] text-stone-400">Days logged</span>
+      <section id="mood-calendar-view" class="widget-view" hidden>
+        <div>
+          <p>Your Check-Ins</p>
+          <div>
+            <div >
+              <span id="total-checkin-count">0</span>
+              <span>Days logged</span>
             </div>
-            <div class="rounded-[0.65rem] border border-[#2b283b] bg-[#14121c] py-[0.45rem] px-2 flex flex-col items-center">
+            <div>
               <span class="text-[1.15rem] font-semibold text-stone-100" id="month-checkin-count">0</span>
-              <span class="text-[0.68rem] text-stone-400" id="month-checkin-label">Days in December</span>
+              <span id="month-checkin-label">Days in December</span>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-2 px-1">
+        <div>
           <button
             type="button"
             id="prev-month-btn"
@@ -211,7 +212,7 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-7 gap-1 text-center text-[0.56rem] font-semibold text-stone-500">
+        <div>
           <span>SUN</span>
           <span>MON</span>
           <span>TUES</span>
@@ -221,9 +222,9 @@
           <span>SAT</span>
         </div>
 
-        <div class="grid grid-cols-7 gap-1" id="calendar-days-grid"></div>
+        <div id="calendar-days-grid"></div>
 
-        <div class="rounded-xl border border-[#2e2b3f] bg-[#1a1824] px-[0.85rem] py-[0.65rem] text-xs leading-[1.45] text-stone-300">
+        <div>
           <div class="flex items-center justify-between gap-2 mb-0.5">
             <p class="font-bold text-stone-100" id="selected-day-date">12/1/2026</p>
             <button

@@ -1,3 +1,4 @@
+import "./app.css";
 import { styles } from "./styles.js";
 //overrides the existing tailwind css with panda css syntax
 
@@ -9,6 +10,54 @@ function applyPandaStyle(selector, pandaStyle) {
     );
   });
 }
+
+//Applies page layout styles
+function applyLayoutPandaStyles() {
+  applyPandaStyle("body", styles.appBackground);
+  applyPandaStyle("#mood-calendar-view", styles.moodCalendarView);
+  applyPandaStyle(".widget-view", styles.widgetView);
+  applyPandaStyle("body", styles.bodyLayout);
+  applyPandaStyle(".centered-layout", styles.centeredLayout);
+  applyPandaStyle(".horizontal-layout", styles.horizontalLayout);
+  applyPandaStyle(".vertical-layout", styles.verticalLayout);
+  applyPandaStyle(".wrapped-layout", styles.wrappedLayout);
+  applyPandaStyle("#main-container", styles.mainContainer);
+  applyPandaStyle("#mood-selector-group", styles.moodSelectorGroup);
+  applyPandaStyle("header", styles.header);
+  applyPandaStyle("nav", styles.navigation);
+  applyPandaStyle("#calendar-days-grid", styles.calendarDaysGrid);
+  applyPandaStyle('[data-view="mood-calendar"]', styles.calendarNavButton);
+
+
+  //Mood calendar styles:
+  applyPandaStyle("#mood-calendar-view", styles.moodCalendarView);
+
+  applyPandaStyle("#mood-calendar-view > div:nth-child(1)", styles.calendarSummary);
+  applyPandaStyle("#mood-calendar-view > div:nth-child(1) > p", styles.calendarSummaryTitle);
+  applyPandaStyle("#mood-calendar-view > div:nth-child(1) > div", styles.calendarSummaryGrid);
+  applyPandaStyle("#mood-calendar-view > div:nth-child(1) > div > div", styles.calendarSummaryItem);
+
+  applyPandaStyle("#total-checkin-count, #month-checkin-count", styles.calendarSummaryNumber);
+  applyPandaStyle("#month-checkin-label", styles.calendarSummaryLabel);
+
+  // Month navigation
+  applyPandaStyle("#mood-calendar-view > div:nth-child(2)", styles.calendarMonthNavigation);
+  applyPandaStyle("#prev-month-btn, #next-month-btn", styles.calendarMonthButton);
+  applyPandaStyle("#active-month-label", styles.calendarMonthLabel);
+
+  // Weekdays and calendar grid
+  applyPandaStyle("#mood-calendar-view > div:nth-child(3)", styles.calendarWeekdays);
+  applyPandaStyle("#calendar-days-grid", styles.calendarDaysGrid);
+
+  // Selected day information
+  applyPandaStyle("#mood-calendar-view > div:nth-child(5)", styles.calendarSelectedInfo);
+  applyPandaStyle("#mood-calendar-view > div:nth-child(5) > div", styles.calendarSelectedHeader);
+  applyPandaStyle("#selected-day-date", styles.calendarSelectedDate);
+  applyPandaStyle("#delete-day-checkin-btn", styles.calendarDeleteButton);
+  applyPandaStyle("#emotion-tags-group", styles.emotionTagsGroup);
+  
+}
+applyLayoutPandaStyles();
 
 // ==========================================
 // 1. MOOD OPTION BUTTONS
@@ -128,6 +177,18 @@ function applyCalendarPandaStyles() {
   });
 }
 
+applyPandaStyle("#mood-picker-view", styles.moodScreen);
+
+applyPandaStyle(
+  "#mood-picker-view .mood-options",
+  styles.moodOptionsContainer
+);
+
+applyPandaStyle(
+  "#emotion-tags-view .emotion-tags",
+  styles.emotionTagsContainer
+);
+
 // Apply to calendar elements already present.
 applyCalendarPandaStyles();
 
@@ -246,22 +307,29 @@ function updateNavActiveStates(viewName) {
 
 function switchActiveView(viewName) {
   const views = document.querySelectorAll(".widget-view");
+  const targetView = document.getElementById(`${viewName}-view`);
+
+  // Check whether the requested view exists.
+  if (!targetView) {
+    console.error(`View not found: ${viewName}-view`);
+    return;
+  }
+
   views.forEach((view) => {
-    view.classList.add("hidden");
-    view.classList.remove("flex");
+    view.hidden = view !== targetView;
   });
 
-  const targetView = document.getElementById(`${viewName}-view`);
-  if (!targetView) return;
-
-  targetView.classList.remove("hidden");
-  targetView.classList.add("flex");
-  clearMoodValidationMessage();
-  updateNavActiveStates(viewName);
-
+  // Render calendar whenever its view is opened.
   if (viewName === "mood-calendar") {
     renderMoodCalendar();
+    console.log(document.getElementById("calendar-days-grid").children.length
+);
   }
+
+  console.log("Active view:", targetView.id);
+  console.log("Hidden status:", targetView.hidden);
+
+  updateNavActiveStates(viewName);
 }
 
 document.querySelectorAll("[data-view]").forEach((navButton) => {
@@ -287,15 +355,16 @@ document.querySelectorAll(".mood-option").forEach((moodButton) => {
 });
 
 document.getElementById("go-to-tags-btn").addEventListener("click", () => {
+  console.log("Continue button clicked");
+  console.log("Chosen mood:", chosenMood);
+
   if (!chosenMood) {
-    document.getElementById("mood-validation-message").textContent = "Please choose a mood first.";
+    document.getElementById("mood-validation-message").textContent =
+      "Please choose a mood first.";
     return;
   }
-  switchActiveView("emotion-tags");
-});
 
-document.getElementById("back-to-mood-btn").addEventListener("click", () => {
-  switchActiveView("mood-picker");
+  switchActiveView("emotion-tags");
 });
 
 document.querySelectorAll(".emotion-tag").forEach((tagButton) => {
@@ -424,7 +493,7 @@ function renderMoodCalendar() {
 
   for (let i = 0; i < firstWeekdayIndex; i++) {
     const emptySlot = document.createElement("div");
-    emptySlot.className = "aspect-square";
+    emptySlot.classList.add(styles.calendarEmptySlot);
     daysGrid.appendChild(emptySlot);
   }
 
@@ -437,6 +506,7 @@ function renderMoodCalendar() {
     dayButton.textContent = day;
     dayButton.ariaLabel = dayEntry ? `Day ${day}, Mood: ${dayEntry.mood}` : `Day ${day}`;
     dayButton.className = "calendar-day-btn";
+    dayButton.classList.add(...styles.calendarDayButton.split(/\s+/));
 
     if (dateKey === todayDateKey) {
       dayButton.dataset.today = "true";
@@ -451,6 +521,7 @@ function renderMoodCalendar() {
 
       const indicator = document.createElement("span");
       indicator.className = "calendar-mood-indicator";
+      indicator.classList.add(...styles.calendarMoodIndicator.split(/\s+/));
       indicator.textContent = MOOD_SHORT_LABELS[dayEntry.mood] || "";
       dayButton.appendChild(indicator);
     }
@@ -471,13 +542,13 @@ function renderMoodCalendar() {
   const deleteBtn = document.getElementById("delete-day-checkin-btn");
 
   if (selectedEntry) {
-    deleteBtn.classList.remove("hidden");
+    deleteBtn.hidden = !selectedEntry;
     document.getElementById("selected-day-mood").textContent = `Mood: ${selectedEntry.mood}`;
     document.getElementById("selected-day-tags").textContent =
       `You felt: ${selectedEntry.tags && selectedEntry.tags.length > 0 ? selectedEntry.tags.join(", ") : "None selected"}`;
     document.getElementById("selected-day-note").textContent = `Note added: ${selectedEntry.note || "No note added"}`;
   } else {
-    deleteBtn.classList.add("hidden");
+    deleteBtn.hidden = !selectedEntry;
     document.getElementById("selected-day-mood").textContent = "No check-in recorded for this date.";
     document.getElementById("selected-day-tags").textContent = "";
     document.getElementById("selected-day-note").textContent = "";

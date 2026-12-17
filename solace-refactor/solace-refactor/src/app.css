@@ -1,0 +1,24 @@
+
+/* Hide every view by default */
+.widget-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Display only the active view */
+.widget-view.flex:not(.hidden) {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Preserve the hidden utility for other elements,
+   such as the delete button */
+.hidden {
+  display: none !important;
+}
+
+
+.widget-view[hidden] {
+  display: none !important;
+}
