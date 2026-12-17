@@ -1,6 +1,6 @@
 # Solace – Mood Tracking Widget
 
-Solace is a lightweight, dark-mode daily mood check-in widget built for the CPRG-309 Programming Languages course. It guides users through a quick, low-friction reflection flow—selecting a daily mood, choosing color-coded emotion tags, adding an optional note, viewing an immediate check-in summary, and browsing or deleting past entries on an interactive calendar.
+Solace is a lightweight, bright-colored daily mood check-in widget built for the CPRG-309 Programming Languages course. It guides users through a quick, low-friction reflection flow—selecting a daily mood, choosing emotion tags, adding an optional note, viewing an immediate check-in summary, and browsing or deleting past entries on an interactive calendar.
 
 ---
 
@@ -13,22 +13,22 @@ Traditional journaling or heavy mood-tracking apps can feel overwhelming when yo
 ## Features
 
 - **Guided Mood Check-In:** Choose from five core moods (*Great*, *Good*, *Neutral*, *Bad*, *Terrible*).
-- **Emotion Tags & Reflection Notes:** Select one or more color-coded emotion tags (grouped across mint green, sky blue, pastel yellow, and soft coral/peach) and write an optional note.
+- **Emotion Tags & Reflection Notes:** Select one or more emotion tags and write an optional note.
 - **Instant Check-In Confirmation:** Review the saved mood, selected emotion tags, and reflection note immediately after submitting, or start a new check-in.
 - **Interactive Multi-Month Calendar:** Browse entries from **December 2026 through December 2027**, view total logged days and monthly check-in counts, inspect any date's saved details, and delete individual entries.
 - **Client-Side Persistence:** Entries are saved locally in the browser using `localStorage` with safe error handling and no backend database.
 
 ---
 
-## Refactoring Updates (Vite + Panda CSS)
+## Refactoring & Styling Updates (Vite + Panda CSS)
 
-The project has undergone several changes to improve its development workflow and styling architecture.
+The project has undergone architectural and visual updates to improve its development workflow, styling architecture, and overall user interface.
 
 ### Changes Made
 
 1. **Vite Integration:** Created a new `solace-refactor` directory to migrate the original vanilla HTML, CSS, and JavaScript project into a Vite development environment.
 2. **Panda CSS Integration:** Refactored `app.js` to utilize Panda CSS for styling, replacing the previous Tailwind CSS utility classes without modifying the existing HTML codebase.
-3. **Design Improvements:** Introduced minor visual and styling adjustments through Panda CSS while preserving the original design and functionality of the widget.
+3. **Styling Redesign (Dark Mode to Bright Color):** Changed the styling of the widget from its original dark-mode interface to a bright color theme featuring a warm cream-to-peach gradient background, dark borders and typography, and bright terracotta-orange buttons and navigation accents.
 
 ### Important Note
 
@@ -42,11 +42,11 @@ The refactored version uses the following technologies:
 
 - **HTML5 & Semantic Markup:** Maintains the original HTML structure and the four widget views (*mood picker*, *emotion tags and note*, *check-in saved*, and *mood calendar*).
 - **Vite:** Provides the development server, module handling, and build process.
-- **Panda CSS:** Handles styling through JavaScript-based CSS authoring, replacing the previous Tailwind CSS utility classes.
+- **Panda CSS:** Handles styling through JavaScript-based CSS authoring, replacing the previous Tailwind CSS utility classes and powering the new bright color styling.
 - **Vanilla JavaScript (ES6+):** Handles view switching, form validation and reset state, date formatting, calendar rendering, and entry deletion without requiring a heavy frontend framework.
 - **Browser `localStorage`:** Provides client-side persistence for daily mood check-ins through JSON serialization without requiring a backend database.
 
-The refactoring focuses on changing the development environment and styling architecture while preserving the existing application functionality and HTML structure.
+The refactoring focuses on modernizing the development environment and changing the styling from dark mode to bright color while preserving the existing application functionality and HTML structure.
 
 ---
 
@@ -141,17 +141,17 @@ Solace/
 ## Reflections & Lessons Learned
 
 ### Value of the New Tooling
-- **Vite:** Introducing Vite streamlined the development workflow with fast hot-module reloading and modern ES module support, making testing and debugging much faster than editing static files.
+- **Vite:** Introducing Vite streamlined the development workflow with fast hot-module reloading and modern ES module support, making testing and visual iteration much faster than editing static files.
 - **Panda CSS:** Replacing inline Tailwind CSS utility classes with Panda CSS allowed us to keep our HTML markup clean and semantic while managing styles programmatically in JavaScript with zero runtime overhead.
 
 ### Challenges Faced
 - **Retrofitting Vite Late in Development:** Migrating an already completed vanilla project into a Vite environment during Phase 3 created extra restructuring work. Looking back, setting up Vite from the start in Phase 2 would have made the workflow much smoother and avoided the friction of reorganizing file paths and configurations mid-project.
-- **Styling Migration:** Translating existing Tailwind utility classes into Panda CSS syntax and configuring `panda.config.js` required careful attention so the dark-mode theme and color-coded emotion tags remained visually consistent.
+- **Styling Migration & Redesign:** Translating existing Tailwind utility classes into Panda CSS syntax while changing the styling from dark mode to bright color required careful attention to contrast, border treatments, and component states across all widget views.
 - **Build & Environment Setup:** Transitioning from a zero-build vanilla setup to a Node/Vite pipeline introduced new steps—such as generating the `styled-system` directory (`panda codegen`) and managing dependencies through `package.json`.
 
 ### Impact on Our Understanding
 - Refactoring Solace highlighted how important it is to choose the right build tooling early in a project's lifecycle rather than retrofitting it later.
-- Working with Vite and Panda CSS reinforced how modern frontend tools separate concerns between markup, styling, and logic, giving us a clearer understanding of static CSS generation and modular project architecture.
+- Working with Vite and Panda CSS reinforced how modern frontend tools separate concerns between markup, styling, and logic, making it much easier to change the styling from dark mode to bright color in JavaScript without touching the underlying HTML structure.
 
 ---
 
